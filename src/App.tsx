@@ -1,10 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Database,
+  ArrowDown, ArrowUpRight, Github, Mail, Menu, X, Code2, Database,
   Globe2, Smartphone, Terminal, Layers3, Sparkles, Send, CheckCircle2,
   ExternalLink, LockKeyhole, LogOut, Plus, Pencil, Trash2, LoaderCircle,
-  Cpu, Braces, Server, Workflow, ChevronRight
+  Cpu, Braces, Server, Workflow
 } from 'lucide-react'
 import { hasSupabase, supabase, type Project } from './lib/supabase'
 
@@ -24,7 +24,7 @@ const stack = [
   { name: 'Android', icon: Smartphone, group: 'Tools' }, { name: 'AI tools', icon: Cpu, group: 'Tools' },
 ]
 
-const reveal = { hidden: { opacity:  0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] } } }
+const reveal = { hidden: { opacity:  0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] as const } } }
 
 function App() {
   const [projects, setProjects] = useState<Project[]>(fallbackProjects)
@@ -70,11 +70,12 @@ function App() {
     e.preventDefault()
     if (!supabase) { setNotice('Xabar yuborish uchun Supabase sozlamalari kerak.'); return }
     setSending(true); setNotice('')
-    const fd = new FormData(e.currentTarget)
+    const formElement = e.currentTarget
+    const fd = new FormData(formElement)
     const { error } = await supabase.from('messages').insert({ name: fd.get('name'), email: fd.get('email'), subject: fd.get('subject'), message: fd.get('message') })
     setSending(false)
     if (error) setNotice('Xabar yuborilmadi. Birozdan so‘ng qayta urinib ko‘ring.')
-    else { setSent(true); e.currentTarget.reset() }
+    else { setSent(true); formElement.reset() }
   }
 
   const login = async (e: FormEvent) => {
