@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Globe2, Sparkles, MoveUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Github, Mail, Menu, X, Code2, Layers3, Globe2, Sparkles, MoveUpRight } from 'lucide-react';
 import { useState } from 'react';
 
 const projects = [
